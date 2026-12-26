@@ -1,0 +1,124 @@
+/* 发现页样式（OWNER: A5） */
+
+.mcc-explore__header {
+  position: sticky;
+  top: 0;
+  z-index: var(--mcc-z-header);
+  padding-top: var(--mcc-safe-top);
+  padding-bottom: 6px;
+  background: color-mix(in srgb, var(--mcc-bg) 94%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+}
+
+.mcc-explore__title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.mcc-explore__title {
+  font-family: var(--mcc-font-serif);
+  font-size: var(--mcc-fs-h1);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.mcc-explore__subtitle {
+  font-size: var(--mcc-fs-xs);
+  color: var(--mcc-ink-3);
+}
+
+.mcc-explore__searchbar {
+  height: 42px;
+  background: var(--mcc-surface);
+}
+.mcc-explore__searchbar input {
+  font-size: var(--mcc-fs-body);
+}
+/* 去掉 webkit 搜索框原生清除按钮，使用自定义按钮 */
+.mcc-explore__searchbar input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.mcc-explore__sorts {
+  padding-top: 10px;
+  padding-bottom: 2px;
+}
+
+.mcc-explore__hot {
+  padding-top: 14px;
+}
+.mcc-explore__hot[hidden] {
+  display: none;
+}
+.mcc-explore__block-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: var(--mcc-fs-title);
+  font-weight: 700;
+}
+.mcc-explore__block-title .mcc-icon {
+  color: var(--mcc-accent);
+}
+.mcc-explore__hot-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mcc-explore__hot-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: var(--mcc-r-pill);
+  border: 1px solid var(--mcc-line);
+  background: var(--mcc-surface);
+  color: var(--mcc-ink-2);
+  font-size: var(--mcc-fs-sm);
+  transition: transform var(--mcc-dur-fast) var(--mcc-ease), border-color var(--mcc-dur-fast);
+}
+.mcc-explore__hot-word .mcc-icon {
+  color: var(--mcc-ink-3);
+}
+.mcc-explore__hot-word:active {
+  transform: scale(0.96);
+  border-color: var(--mcc-brand-line);
+}
+
+.mcc-explore__row {
+  padding-top: 10px;
+}
+.mcc-explore__row + .mcc-explore__row {
+  padding-top: 6px;
+}
+
+.mcc-explore__meta {
+  min-height: 20px;
+  padding-top: 10px;
+}
+.mcc-explore__count {
+  font-size: var(--mcc-fs-xs);
+  color: var(--mcc-ink-3);
+}
+.mcc-explore__count strong {
+  color: var(--mcc-brand-deep);
+}
+
+.mcc-explore__body {
+  padding-top: 8px;
+  padding-bottom: 20px;
+}
+.mcc-explore__stories {
+  display: grid;
+  gap: 12px;
+  padding: 4px 16px 12px;
+}
+.mcc-explore__state {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}

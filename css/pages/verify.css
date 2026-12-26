@@ -1,0 +1,187 @@
+/* 学生认证页样式（OWNER: A5） */
+
+.mcc-verify__body {
+  padding-top: 18px;
+  padding-bottom: 30px;
+}
+
+/* 引导区 */
+.mcc-verify__intro {
+  margin-bottom: 18px;
+  text-align: center;
+}
+.mcc-verify__intro-ico {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  color: var(--mcc-brand);
+  background: var(--mcc-brand-soft);
+}
+.mcc-verify__intro h2 {
+  font-size: var(--mcc-fs-h2);
+  font-weight: 700;
+}
+.mcc-verify__intro p {
+  margin-top: 6px;
+  font-size: var(--mcc-fs-sm);
+  line-height: 1.75;
+  color: var(--mcc-ink-2);
+}
+
+/* 上次被拒提示 */
+.mcc-verify__rejected {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: var(--mcc-r-md);
+  background: var(--mcc-danger-soft);
+  color: var(--mcc-danger);
+  font-size: var(--mcc-fs-sm);
+}
+
+/* 材料选择按钮 */
+.mcc-verify__file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  text-align: left;
+  border: 1.5px dashed var(--mcc-line-strong);
+  border-radius: var(--mcc-r-md);
+  background: var(--mcc-surface-2);
+  color: var(--mcc-ink-3);
+  font-size: var(--mcc-fs-sm);
+  transition: border-color var(--mcc-dur-fast), color var(--mcc-dur-fast);
+}
+.mcc-verify__file .mcc-icon {
+  flex: none;
+}
+.mcc-verify__file.is-picked {
+  border-style: solid;
+  border-color: var(--mcc-brand);
+  background: var(--mcc-brand-soft);
+  color: var(--mcc-brand-deep);
+}
+.mcc-verify__note-field {
+  margin-top: 2px;
+}
+.mcc-verify__submit {
+  margin-top: 6px;
+  min-height: 50px;
+}
+.mcc-verify__privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 14px;
+  font-size: var(--mcc-fs-2xs);
+  color: var(--mcc-ink-3);
+}
+
+/* 状态卡（审核中 / 已认证共用骨架） */
+.mcc-verify__status,
+.mcc-verify__cert {
+  padding: 28px 20px;
+  text-align: center;
+  background: var(--mcc-surface);
+  border: var(--mcc-border);
+  border-radius: var(--mcc-r-xl);
+}
+.mcc-verify__status-ico {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  color: var(--mcc-warn);
+  background: var(--mcc-warn-soft);
+}
+.mcc-verify__status h2,
+.mcc-verify__cert h2 {
+  font-size: var(--mcc-fs-h2);
+  font-weight: 700;
+}
+.mcc-verify__status-desc {
+  margin-top: 6px;
+  margin-bottom: 18px;
+  font-size: var(--mcc-fs-sm);
+  color: var(--mcc-ink-2);
+}
+
+.mcc-verify__status-list {
+  margin-bottom: 18px;
+  text-align: left;
+}
+.mcc-verify__status-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: var(--mcc-border);
+}
+.mcc-verify__status-list li:last-child {
+  border-bottom: 0;
+}
+.mcc-verify__status-list span {
+  flex: none;
+  font-size: var(--mcc-fs-sm);
+  color: var(--mcc-ink-3);
+}
+.mcc-verify__status-list strong {
+  min-width: 0;
+  font-size: var(--mcc-fs-sm);
+  font-weight: 500;
+  text-align: right;
+  word-break: break-all;
+}
+
+/* 已认证证书卡 */
+.mcc-verify__cert {
+  background: linear-gradient(160deg, var(--mcc-gold-soft), var(--mcc-surface) 60%);
+  border-color: color-mix(in srgb, var(--mcc-gold) 35%, var(--mcc-surface));
+}
+.mcc-verify__cert-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 14px;
+  padding: 4px 12px;
+  border-radius: var(--mcc-r-pill);
+  background: linear-gradient(135deg, var(--mcc-gold), var(--mcc-warn));
+  color: #fff;
+  font-size: var(--mcc-fs-2xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.mcc-verify__cert-ico {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  color: var(--mcc-gold);
+  background: var(--mcc-surface);
+  box-shadow: var(--mcc-shadow-sm);
+}
+.mcc-verify__cert-sub {
+  margin-top: 5px;
+  margin-bottom: 18px;
+  font-size: var(--mcc-fs-sm);
+  color: var(--mcc-ink-2);
+}
+.mcc-verify__cert-note {
+  margin-top: 6px;
+  font-size: var(--mcc-fs-2xs);
+  color: var(--mcc-ink-3);
+}

@@ -1,0 +1,69 @@
+/* 发布页样式（OWNER: A5） */
+
+.mcc-publish {
+  padding-bottom: calc(28px + var(--mcc-safe-bottom));
+}
+
+.mcc-publish__preview-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.mcc-publish__preview {
+  flex: none;
+  width: 104px;
+}
+.mcc-publish__preview-tip {
+  flex: 1;
+  font-size: var(--mcc-fs-xs);
+  line-height: 18px;
+  color: var(--mcc-ink-3);
+}
+
+.mcc-publish__palettes {
+  margin-top: 14px;
+}
+
+.mcc-publish__submit {
+  padding: 6px var(--mcc-page-pad) 0;
+}
+.mcc-publish__btn {
+  min-height: 50px;
+  font-size: var(--mcc-fs-title);
+}
+.mcc-publish__agree {
+  margin-top: 12px;
+  text-align: center;
+  font-size: var(--mcc-fs-2xs);
+  line-height: 16px;
+  color: var(--mcc-ink-3);
+}
+.mcc-publish__link {
+  color: var(--mcc-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 未认证锁定态 */
+.mcc-publish__locked {
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+.mcc-publish__guard {
+  padding: 28px 20px;
+  background: var(--mcc-surface);
+  border: var(--mcc-border);
+  border-radius: var(--mcc-r-xl);
+}
+.mcc-publish__guard-btn {
+  margin-top: 16px;
+}
+
+/* 表单卡间距微调 */
+.mcc-publish .mcc-form-card {
+  margin-top: 12px;
+}
+.mcc-publish .mcc-form-card:first-of-type {
+  margin-top: 12px;
+}

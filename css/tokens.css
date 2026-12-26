@@ -1,0 +1,124 @@
+/* ============================================================
+   MyCampusCircle · 设计令牌（A0 独占，冻结）
+   任何实施包不得修改本文件；需要新令牌请向 A0 提交变更。
+   视觉方向：闲鱼的信息骨架 + 校园纸张质感，配色为松绿 + 柿子橙
+   ============================================================ */
+
+:root {
+  /* ---------- 品牌色 ---------- */
+  --mcc-brand: #0f6b58;
+  --mcc-brand-deep: #0a4c3f;
+  --mcc-brand-soft: #e6f1eb;
+  --mcc-brand-line: #cfe3d8;
+
+  --mcc-accent: #f2683c;
+  --mcc-accent-deep: #d9542b;
+  --mcc-accent-soft: #fdece5;
+
+  --mcc-gold: #d99a3d;
+  --mcc-gold-soft: #fbf0dd;
+
+  /* ---------- 中性 ---------- */
+  --mcc-bg: #f7f4ee;
+  --mcc-bg-deep: #f0ebe2;
+  --mcc-surface: #ffffff;
+  --mcc-surface-2: #fcfaf6;
+  --mcc-ink: #1d2723;
+  --mcc-ink-2: #5c6b63;
+  --mcc-ink-3: #95a19a;
+  --mcc-line: #ece7de;
+  --mcc-line-strong: #ddd6c9;
+
+  /* ---------- 语义 ---------- */
+  --mcc-danger: #d64545;
+  --mcc-danger-soft: #fbeaea;
+  --mcc-success: #2e8b65;
+  --mcc-success-soft: #e8f4ee;
+  --mcc-warn: #c98421;
+  --mcc-warn-soft: #fbf1df;
+
+  /* ---------- 分类色（仅标签与物品图渐变） ---------- */
+  --mcc-cat-electronics: #6e8fb5;
+  --mcc-cat-books: #b08a5a;
+  --mcc-cat-clothes: #c08497;
+  --mcc-cat-life: #7fa88b;
+  --mcc-cat-sports: #5f9ea0;
+  --mcc-cat-hobby: #9a86b8;
+
+  /* ---------- 字体 ---------- */
+  --mcc-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC",
+    "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --mcc-font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --mcc-font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --mcc-fs-display: 26px;
+  --mcc-lh-display: 34px;
+  --mcc-fs-h1: 21px;
+  --mcc-lh-h1: 30px;
+  --mcc-fs-h2: 18px;
+  --mcc-lh-h2: 26px;
+  --mcc-fs-title: 16px;
+  --mcc-lh-title: 24px;
+  --mcc-fs-body: 15px;
+  --mcc-lh-body: 24px;
+  --mcc-fs-sm: 13px;
+  --mcc-lh-sm: 20px;
+  --mcc-fs-xs: 12px;
+  --mcc-lh-xs: 18px;
+  --mcc-fs-2xs: 11px;
+  --mcc-lh-2xs: 16px;
+
+  /* ---------- 间距（4pt 基准） ---------- */
+  --mcc-sp-1: 4px;
+  --mcc-sp-2: 8px;
+  --mcc-sp-3: 12px;
+  --mcc-sp-4: 16px;
+  --mcc-sp-5: 20px;
+  --mcc-sp-6: 24px;
+  --mcc-sp-7: 32px;
+  --mcc-sp-8: 40px;
+
+  /* ---------- 圆角 ---------- */
+  --mcc-r-xs: 6px;
+  --mcc-r-sm: 8px;
+  --mcc-r-md: 12px;
+  --mcc-r-lg: 16px;
+  --mcc-r-xl: 20px;
+  --mcc-r-pill: 999px;
+
+  /* ---------- 阴影 / 描边 ---------- */
+  --mcc-shadow-sm: 0 1px 2px rgba(29, 39, 35, 0.04);
+  --mcc-shadow-md: 0 6px 20px rgba(29, 39, 35, 0.06);
+  --mcc-shadow-lg: 0 16px 40px rgba(29, 39, 35, 0.12);
+  --mcc-border: 1px solid var(--mcc-line);
+
+  /* ---------- 动效 ---------- */
+  --mcc-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --mcc-dur-fast: 120ms;
+  --mcc-dur: 180ms;
+  --mcc-dur-sheet: 240ms;
+
+  /* ---------- 布局 ---------- */
+  --mcc-shell-max: 520px;
+  --mcc-page-pad: 16px;
+  --mcc-tabbar-h: 56px;
+  --mcc-topbar-h: 52px;
+  --mcc-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --mcc-safe-top: env(safe-area-inset-top, 0px);
+  --mcc-tap: 44px;
+
+  /* ---------- 层级 ---------- */
+  --mcc-z-header: 20;
+  --mcc-z-tabbar: 30;
+  --mcc-z-sheet: 60;
+  --mcc-z-dialog: 70;
+  --mcc-z-toast: 80;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mcc-dur-fast: 0ms;
+    --mcc-dur: 0ms;
+    --mcc-dur-sheet: 0ms;
+  }
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0F6B58" />
+    <title>MyCampusCircle · 管理后台</title>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body class="adm-body">
+    <!-- ===================== 登录门 ===================== -->
+    <div id="adm-login" class="adm-login">
+      <form id="login-form" class="adm-login__card" autocomplete="off">
+        <div class="adm-login__brand">
+          <span class="adm-logo">MCC</span>
+          <div>
+            <div class="adm-login__name">MyCampusCircle</div>
+            <div class="adm-login__sub">校园易物社交 · 管理后台</div>
+          </div>
+          <span class="adm-badge adm-badge--demo" id="demo-badge">演示模式</span>
+        </div>
+
+        <h1 class="adm-login__title">管理员登录</h1>
+        <p class="adm-login__tip">请输入平台管理口令，登录状态保存在本浏览器。</p>
+
+        <label class="adm-field">
+          <span class="adm-field__label">管理口令</span>
+          <input
+            id="login-password"
+            type="password"
+            class="adm-input"
+            placeholder="请输入口令"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+
+        <div id="login-error" class="adm-alert adm-alert--error" hidden></div>
+
+        <button type="submit" id="login-submit" class="adm-btn adm-btn--primary adm-btn--block">
+          进入后台
+        </button>
+
+        <p class="adm-login__hint">演示口令：<code>nanshan2026</code>（可用环境变量 MCC_ADMIN_PASSWORD 修改）</p>
+        <a class="adm-login__back" href="index.html">← 返回 C 端</a>
+      </form>
+    </div>
+
+    <!-- ===================== 后台主体 ===================== -->
+    <div id="adm-app" class="adm-shell" hidden>
+      <aside class="adm-side">
+        <div class="adm-side__brand">
+          <span class="adm-logo adm-logo--sm">MCC</span>
+          <div class="adm-side__brand-text">
+            <strong>管理后台</strong>
+            <small id="side-admin-name">南山大学 · 试点管理员</small>
+          </div>
+        </div>
+
+        <nav class="adm-nav" id="side-nav">
+          <button class="adm-nav__item is-active" data-view="overview">
+            <span class="adm-nav__icon">▦</span><span>运营概览</span>
+          </button>
+          <button class="adm-nav__item" data-view="verifications">
+            <span class="adm-nav__icon">🪪</span><span>认证审核</span>
+            <em class="adm-nav__badge" data-badge="verifications" hidden>0</em>
+          </button>
+          <button class="adm-nav__item" data-view="items">
+            <span class="adm-nav__icon">🏷️</span><span>内容审核</span>
+            <em class="adm-nav__badge" data-badge="items" hidden>0</em>
+          </button>
+          <button class="adm-nav__item" data-view="reports">
+            <span class="adm-nav__icon">⚑</span><span>举报处理</span>
+            <em class="adm-nav__badge" data-badge="reports" hidden>0</em>
+          </button>
+          <button class="adm-nav__item" data-view="exchanges">
+            <span class="adm-nav__icon">⇄</span><span>交换异常</span>
+            <em class="adm-nav__badge" data-badge="exchanges" hidden>0</em>
+          </button>
+        </nav>
+
+        <div class="adm-side__foot">
+          <button class="adm-btn adm-btn--ghost adm-btn--block" id="btn-reseed-side">
+            ↺ 重置演示数据
+          </button>
+          <button class="adm-btn adm-btn--ghost adm-btn--block" id="btn-logout">退出登录</button>
+        </div>
+      </aside>
+
+      <div class="adm-main">
+        <header class="adm-topbar">
+          <div class="adm-topbar__titles">
+            <h1 id="view-title">运营概览</h1>
+            <span id="view-sub" class="adm-topbar__sub"></span>
+          </div>
+          <div class="adm-topbar__actions">
+            <div class="adm-search">
+              <span class="adm-search__icon">⌕</span>
+              <input id="global-search" class="adm-input adm-input--search" type="search"
+                placeholder="搜索当前列表（昵称 / 标题 / 原因）" />
+            </div>
+            <button class="adm-btn adm-btn--default" id="btn-refresh">↻ 刷新</button>
+          </div>
+        </header>
+
+        <main class="adm-content" id="view-root" aria-live="polite"></main>
+
+        <footer class="adm-foot">
+          MyCampusCircle · 管理后台 · 数据仅用于演示 · 操作会写入审计日志
+        </footer>
+      </div>
+    </div>
+
+    <!-- 弹窗 / Toast 挂载点 -->
+    <div id="adm-modal-root"></div>
+    <div id="adm-toast-root" class="adm-toast-root" aria-live="assertive"></div>
+
+    <script src="js/admin.js"></script>
+  </body>
+</html>

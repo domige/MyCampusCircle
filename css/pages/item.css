@@ -1,0 +1,278 @@
+/* 物品 / 心愿详情页样式（OWNER: A5） */
+
+.mcc-item__hero {
+  position: relative;
+}
+.mcc-item__hero .mcc-art--hero {
+  width: 100%;
+}
+.mcc-item__hero-badges {
+  position: absolute;
+  left: var(--mcc-page-pad);
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 32px);
+}
+.mcc-item__report {
+  color: var(--mcc-ink);
+}
+
+.mcc-item__main {
+  position: relative;
+  z-index: 1;
+  margin-top: -18px;
+  padding-bottom: 8px;
+}
+
+/* 标题卡 */
+.mcc-item__title-card {
+  padding: 16px;
+  background: var(--mcc-surface);
+  border-radius: var(--mcc-r-xl) var(--mcc-r-xl) var(--mcc-r-lg) var(--mcc-r-lg);
+  box-shadow: var(--mcc-shadow-sm);
+}
+.mcc-item__tag-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.mcc-item__condition {
+  font-size: var(--mcc-fs-xs);
+  color: var(--mcc-ink-2);
+  padding: 2px 9px;
+  border-radius: var(--mcc-r-pill);
+  background: var(--mcc-bg-deep);
+}
+.mcc-item__kind-note {
+  font-size: var(--mcc-fs-2xs);
+  color: var(--mcc-warn);
+  padding: 2px 9px;
+  border-radius: var(--mcc-r-pill);
+  background: var(--mcc-warn-soft);
+}
+.mcc-item__title {
+  font-size: var(--mcc-fs-h1);
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--mcc-ink);
+}
+.mcc-item__sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+  font-size: var(--mcc-fs-xs);
+  color: var(--mcc-ink-3);
+}
+.mcc-item__sub span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.mcc-item__sub .mcc-icon {
+  color: var(--mcc-ink-3);
+}
+.mcc-item__sub-dot {
+  margin: 0 2px;
+}
+
+/* 主人卡 */
+.mcc-item__owner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--mcc-ink);
+  transition: transform var(--mcc-dur-fast) var(--mcc-ease);
+}
+.mcc-item__owner:active {
+  transform: scale(0.99);
+}
+.mcc-item__owner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.mcc-item__owner-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--mcc-fs-title);
+  font-weight: 600;
+}
+.mcc-item__owner-meta {
+  font-size: var(--mcc-fs-xs);
+  color: var(--mcc-ink-3);
+}
+.mcc-item__owner-go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--mcc-ink-3);
+}
+
+/* 信息块 */
+.mcc-item__block {
+  margin-top: 12px;
+  padding: 16px;
+}
+.mcc-item__block-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 11px;
+  font-size: var(--mcc-fs-title);
+  font-weight: 700;
+}
+.mcc-item__block-title .mcc-icon {
+  color: var(--mcc-brand);
+  flex: none;
+}
+.mcc-item__count {
+  color: var(--mcc-ink-3);
+  font-size: var(--mcc-fs-sm);
+  font-weight: 500;
+}
+.mcc-item__story {
+  padding-left: 12px;
+  border-left: 3px solid var(--mcc-brand-line);
+  font-size: var(--mcc-fs-body);
+  line-height: 1.85;
+  color: var(--mcc-ink-2);
+  word-break: break-word;
+}
+
+/* 想换 */
+.mcc-item__want {
+  background: var(--mcc-brand-soft);
+  border-color: var(--mcc-brand-line);
+}
+.mcc-item__want .mcc-item__block-title .mcc-icon {
+  color: var(--mcc-brand-deep);
+}
+.mcc-item__want-text {
+  font-size: var(--mcc-fs-body);
+  line-height: 1.7;
+  font-weight: 600;
+  color: var(--mcc-brand-deep);
+  word-break: break-word;
+}
+.mcc-item__open-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: var(--mcc-fs-xs);
+  color: var(--mcc-brand-deep);
+  opacity: 0.85;
+}
+
+/* 细节列表 */
+.mcc-item__info {
+  display: grid;
+}
+.mcc-item__info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px 0;
+  border-bottom: var(--mcc-border);
+}
+.mcc-item__info-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+.mcc-item__info-row:first-child {
+  padding-top: 2px;
+}
+.mcc-item__info-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--mcc-r-sm);
+  color: var(--mcc-brand);
+  background: var(--mcc-brand-soft);
+}
+.mcc-item__info-label {
+  flex: none;
+  width: 62px;
+  padding-top: 6px;
+  font-size: var(--mcc-fs-sm);
+  color: var(--mcc-ink-3);
+}
+.mcc-item__info-value {
+  flex: 1;
+  min-width: 0;
+  padding-top: 5px;
+  font-size: var(--mcc-fs-sm);
+  line-height: 1.6;
+  color: var(--mcc-ink);
+  word-break: break-word;
+}
+
+/* 评论 */
+.mcc-item__comment-list {
+  list-style: none;
+}
+.mcc-item__no-comment {
+  padding: 20px 0 10px;
+  text-align: center;
+  font-size: var(--mcc-fs-sm);
+  color: var(--mcc-ink-3);
+}
+.mcc-item__send {
+  flex: none;
+  min-width: 74px;
+  min-height: 42px;
+}
+
+/* 相关推荐横滑：覆盖 hscroll 子项 148px 的默认宽度 */
+.mcc-item__related {
+  margin-top: 20px;
+}
+.mcc-item__related-title {
+  padding: 0 16px 10px;
+}
+.mcc-item__related-title .mcc-icon {
+  color: var(--mcc-brand);
+}
+.mcc-item__related-scroll {
+  padding-bottom: 8px;
+}
+.mcc-item__related-scroll > * {
+  width: 272px;
+}
+
+.mcc-item__error {
+  padding-top: 30px;
+}
+
+/* 加载骨架 */
+.mcc-item-skeleton__hero {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  border-radius: 0 0 var(--mcc-r-xl) var(--mcc-r-xl);
+}
+.mcc-item-skeleton .mcc-container {
+  margin-top: -18px;
+  position: relative;
+}
+
+/* 操作栏图标内的 svg 容器 */
+.mcc-actionbar__ico {
+  display: inline-flex;
+  line-height: 0;
+}
