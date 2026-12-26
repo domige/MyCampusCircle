@@ -1,0 +1,322 @@
+/* ============================================================
+   MyCampusCircle · 基础样式（A0 独占，冻结）
+   重置 / 排版 / App 外壳 / 安全区 / 通用工具类
+   组件样式请写在 css/components.css（A5），页面样式写在 css/pages/*.css
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--mcc-font-sans);
+  font-size: var(--mcc-fs-body);
+  line-height: var(--mcc-lh-body);
+  color: var(--mcc-ink);
+  background: var(--mcc-bg-deep);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* 桌面背景氛围：柔和径向渐变 + 细网格 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(720px 420px at 12% 0%, rgba(15, 107, 88, 0.09), transparent 62%),
+    radial-gradient(680px 420px at 92% 18%, rgba(242, 104, 60, 0.08), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(217, 154, 61, 0.07), transparent 65%);
+}
+
+@media (min-width: 768px) {
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+    background-image:
+      linear-gradient(rgba(29, 39, 35, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(29, 39, 35, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+  }
+}
+
+#mcc-app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--mcc-shell-max);
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--mcc-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  #mcc-app {
+    min-height: 100vh;
+    box-shadow: 0 0 0 1px rgba(29, 39, 35, 0.05), 0 24px 80px rgba(29, 39, 35, 0.12);
+  }
+}
+
+.mcc-view {
+  flex: 1;
+  min-height: 100vh;
+  padding-bottom: calc(var(--mcc-tabbar-h) + var(--mcc-safe-bottom) + 8px);
+  outline: none;
+}
+
+.mcc-view--plain {
+  padding-bottom: var(--mcc-safe-bottom);
+}
+
+/* ---------- 排版 ---------- */
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+a {
+  color: var(--mcc-brand);
+  text-decoration: none;
+}
+
+strong {
+  font-weight: 600;
+}
+
+small {
+  font-size: var(--mcc-fs-xs);
+  color: var(--mcc-ink-2);
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 16px; /* Android：<16px 会触发浏览器缩放 */
+  color: var(--mcc-ink);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mcc-brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(15, 107, 88, 0.16);
+}
+
+/* ---------- 滚动条 ---------- */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d8d2c7;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ---------- 通用工具类 ---------- */
+.mcc-container {
+  padding: 0 var(--mcc-page-pad);
+}
+
+.mcc-row {
+  display: flex;
+  align-items: center;
+}
+
+.mcc-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mcc-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.mcc-muted {
+  color: var(--mcc-ink-2);
+}
+
+.mcc-faint {
+  color: var(--mcc-ink-3);
+}
+
+.mcc-serif {
+  font-family: var(--mcc-font-serif);
+}
+
+.mcc-num {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--mcc-font-mono);
+}
+
+.mcc-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mcc-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mcc-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mcc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mcc-divider {
+  height: 1px;
+  background: var(--mcc-line);
+}
+
+/* ---------- 基线启动页 ---------- */
+.mcc-boot {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 24px calc(40px + var(--mcc-safe-bottom));
+}
+
+.mcc-boot__brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--mcc-font-serif);
+  letter-spacing: -0.02em;
+}
+
+.mcc-boot__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: var(--mcc-font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--mcc-brand), var(--mcc-brand-deep));
+  box-shadow: var(--mcc-shadow-md);
+}
+
+.mcc-boot h1 {
+  font-size: 24px;
+  margin: 18px 0 6px;
+}
+
+.mcc-boot__card {
+  margin-top: 22px;
+  padding: 20px;
+  background: var(--mcc-surface);
+  border: var(--mcc-border);
+  border-radius: var(--mcc-r-lg);
+  box-shadow: var(--mcc-shadow-sm);
+}
+
+.mcc-boot__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--mcc-tap);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--mcc-line);
+  color: var(--mcc-ink);
+}
+
+.mcc-boot__link:last-child {
+  border-bottom: 0;
+}
+
+/* 底部导航占位（A5 实现正式版本时替换） */
+.mcc-baseline-note {
+  margin-top: 16px;
+  font-size: var(--mcc-fs-xs);
+  color: var(--mcc-ink-3);
+  text-align: center;
+}

@@ -1,0 +1,43 @@
+/* 消息通知页样式（OWNER: A5） */
+
+.mcc-notifications__body {
+  padding-top: 14px;
+  padding-bottom: 24px;
+}
+
+.mcc-notifications__read-all {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: var(--mcc-r-pill);
+  font-size: var(--mcc-fs-sm);
+  color: var(--mcc-brand-deep);
+  background: var(--mcc-brand-soft);
+  transition: opacity var(--mcc-dur-fast);
+}
+.mcc-notifications__read-all:active {
+  opacity: 0.85;
+}
+.mcc-notifications__read-all:disabled {
+  opacity: 0.6;
+}
+
+.mcc-notifications__list {
+  overflow: hidden;
+}
+.mcc-notifications__list .mcc-notice {
+  text-decoration: none;
+  color: var(--mcc-ink);
+}
+
+/* 未读行：左侧浅底 + 橙点 */
+.mcc-notice.is-unread {
+  background: color-mix(in srgb, var(--mcc-brand-soft) 55%, var(--mcc-surface));
+}
+.mcc-notice__ico--match {
+  background: var(--mcc-gold-soft);
+  color: var(--mcc-gold);
+}
+
+.mcc-notice__time {
+  display: block;
+}
